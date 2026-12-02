@@ -1,9 +1,6 @@
 package com.concepts;
 
-import com.concepts.lld.patterns.behavioral.observer.InitObserver;
-import com.concepts.lld.patterns.behavioral.strategy.solution.Init;
-import com.concepts.lld.patterns.creational.factorypattern.factory.InitFactory;
-import com.concepts.lld.patterns.structural.decoratorpattern.InitCoffeeMachineLLD;
+import com.concepts.lldquestions.tictactoe.TicTacToeLLDDemo;
 
 public class Main {
 
@@ -11,8 +8,8 @@ public class Main {
         // InitCoffeeMachineLLD init = new InitCoffeeMachineLLD();
         // init.start();
 
-        InitFactory initFactory = new InitFactory();
-        initFactory.start();
+        TicTacToeLLDDemo ticTacToeLLDDemo = new TicTacToeLLDDemo();
+        ticTacToeLLDDemo.start();
 
     }
 }

@@ -1,4 +1,4 @@
-package com.concepts.lldquestions.parkinglot;
+package com.concepts.lldquestions.parkinglot.format_one;
 
 import java.time.Duration;
 import java.time.Instant;
