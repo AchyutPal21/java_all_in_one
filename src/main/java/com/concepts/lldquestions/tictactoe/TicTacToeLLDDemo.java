@@ -62,11 +62,23 @@ class PlayerSignZ extends PlayerSign {
 }
 
 // ==== PLAYER ====
-abstract class Player {
-    String playerName;
-    PlayerSign playerSign;
+/**
+ * Note:
+ * 
+ * You don't need Player1 and Player2.
+ * 
+ * Interview lesson: Use inheritance when subclasses have 
+ * different behaviour or genuinely represent different 
+ * types, not just different instances.
+ * 
+ * 
+ * Player
+ */
+class Player {
+    private final String playerName;
+    private final PlayerSign playerSign;
 
-    protected Player(String playerName, PlayerSign playerSign) {
+    public Player(String playerName, PlayerSign playerSign) {
         this.playerName = playerName;
         this.playerSign = playerSign;
     }
@@ -77,18 +89,6 @@ abstract class Player {
 
     public PlayerSign getPlayerSign() {
         return this.playerSign;
-    }
-}
-
-class Player1 extends Player {
-    public Player1(String playerName, PlayerSign playerSign) {
-        super(playerName, playerSign);
-    }
-}
-
-class Player2 extends Player {
-    public Player2(String playerName, PlayerSign playerSign) {
-        super(playerName, playerSign);
     }
 }
 
@@ -146,7 +146,7 @@ class Board {
 
             if (currState == BoardState.WIN) {
                 dispBoard();
-                System.out.println("\n" + activePlayer.playerName + " WIN !!!" + "\n");
+                System.out.println("\n" + activePlayer.getPlayerName() + " WIN !!!" + "\n");
                 boardState = currState;
             }
 
@@ -240,8 +240,8 @@ class Board {
 
     private int[] takeInput(Player activePlayer) {
         while (true) {
-            System.out.print(activePlayer.playerName + " enter your position (ex: 1, 2) for "
-                    + activePlayer.playerSign.playerSignType + " : ");
+            System.out.print(activePlayer.getPlayerName() + " enter your position (ex: 1, 2) for "
+                    + activePlayer.getPlayerSign().getSignType() + " : ");
             String position = scanner.nextLine();
             String[] filterInput = position.strip().split("\\s*,\\s*");
 
@@ -332,11 +332,12 @@ public class TicTacToeLLDDemo {
         PlayerSign playerSignx = new PlayerSignZ();
         PlayerSign playerSigno = new PlayerSignY();
 
-        Player player1 = new Player1("Player 1", playerSignx);
-        Player player2 = new Player1("Player 2", playerSigno);
+        Player player1 = new Player("Player 1", playerSignx);
+        Player player2 = new Player("Player 2", playerSigno);
+        
         Player[] playingPlayers = { player1, player2 };
 
-        Board tictactoeBoard = new Board(4, playingPlayers);
+        Board tictactoeBoard = new Board(3, playingPlayers);
         tictactoeBoard.start();
     }
 
