@@ -6,6 +6,17 @@ import java.util.Queue;
 import java.util.Scanner;
 
 // ===== TYPES ====
+/**
+ * Your PlayerSign design is unnecessarily complicated
+ * Let's think about this.
+ * 
+ * Does PlayerSignX have any behaviour different from PlayerSignY?
+ * No.
+ * They only represent different symbols.
+ * Therefore, you can simply use an enum.
+ * 
+ * PlayerSignType
+ */
 enum PlayerSignType {
     X("X"),
     O("O"),
@@ -24,43 +35,6 @@ enum PlayerSignType {
     }
 }
 
-// ==== SIGN ====
-abstract class PlayerSign {
-    protected PlayerSignType playerSignType;
-
-    protected PlayerSign(PlayerSignType playerSignType) {
-        this.playerSignType = playerSignType;
-    }
-
-    public PlayerSignType getSignType() {
-        return this.playerSignType;
-    }
-}
-
-class PlayerSignX extends PlayerSign {
-    PlayerSignX() {
-        super(PlayerSignType.X);
-    }
-}
-
-class PlayerSignY extends PlayerSign {
-    PlayerSignY() {
-        super(PlayerSignType.Y);
-    }
-}
-
-class PlayerSignO extends PlayerSign {
-    PlayerSignO() {
-        super(PlayerSignType.O);
-    }
-}
-
-class PlayerSignZ extends PlayerSign {
-    PlayerSignZ() {
-        super(PlayerSignType.Z);
-    }
-}
-
 // ==== PLAYER ====
 /**
  * Note:
@@ -76,19 +50,19 @@ class PlayerSignZ extends PlayerSign {
  */
 class Player {
     private final String playerName;
-    private final PlayerSign playerSign;
+    private final PlayerSignType playerSignType;
 
-    public Player(String playerName, PlayerSign playerSign) {
+    public Player(String playerName, PlayerSignType playerSignType) {
         this.playerName = playerName;
-        this.playerSign = playerSign;
+        this.playerSignType = playerSignType;
     }
 
     public String getPlayerName() {
         return this.playerName;
     }
 
-    public PlayerSign getPlayerSign() {
-        return this.playerSign;
+    public PlayerSignType getPlayerSignType() {
+        return this.playerSignType;
     }
 }
 
@@ -241,7 +215,7 @@ class Board {
     private int[] takeInput(Player activePlayer) {
         while (true) {
             System.out.print(activePlayer.getPlayerName() + " enter your position (ex: 1, 2) for "
-                    + activePlayer.getPlayerSign().getSignType() + " : ");
+                    + activePlayer.getPlayerSignType() + " : ");
             String position = scanner.nextLine();
             String[] filterInput = position.strip().split("\\s*,\\s*");
 
@@ -306,7 +280,7 @@ class Board {
             // Print cells
             for (int j = 0; j < boardSize; j++) {
                 System.out.printf("| %-" + (cellWidth - 2) + "s ",
-                        (boardPieceState[i][j] != null ? boardPieceState[i][j].player.getPlayerSign().getSignType()
+                        (boardPieceState[i][j] != null ? boardPieceState[i][j].player.getPlayerSignType()
                                 : " "));
             }
 
@@ -329,11 +303,9 @@ class Board {
 
 public class TicTacToeLLDDemo {
     public void start() {
-        PlayerSign playerSignx = new PlayerSignZ();
-        PlayerSign playerSigno = new PlayerSignY();
 
-        Player player1 = new Player("Player 1", playerSignx);
-        Player player2 = new Player("Player 2", playerSigno);
+        Player player1 = new Player("Player 1", PlayerSignType.X);
+        Player player2 = new Player("Player 2", PlayerSignType.Z);
         
         Player[] playingPlayers = { player1, player2 };
 
