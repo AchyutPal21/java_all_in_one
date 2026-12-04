@@ -15,6 +15,15 @@ import java.util.Scanner;
  * They only represent different symbols.
  * Therefore, you can simply use an enum.
  * 
+ * This is sufficient.
+ * Interview lesson: Don't create a class 
+ * hierarchy when an enum can represent 
+ * the domain concept perfectly.
+ * One important exception: if different signs 
+ * had different behaviours, a strategy or 
+ * polymorphic design might be justified.
+ * 
+ * 
  * PlayerSignType
  */
 enum PlayerSignType {
